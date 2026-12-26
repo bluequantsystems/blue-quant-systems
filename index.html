@@ -3,8 +3,23 @@
 @media(max-width:600px){main{margin:12px auto;padding:0 10px}.page,.cover{padding:24px 18px}h1{font-size:32px}.grid{grid-template-columns:1fr}table{font-size:12px}td,th{padding:6px 4px}.flow{display:block}.flow div{margin-bottom:7px}}
 @page{size:A4;margin:15mm 16mm 16mm;@bottom-left{content:"BLUE WHALE SCANNER  |  WHITEPAPER 1.0";font-size:8pt;color:#687b91}@bottom-right{content:counter(page) " / " counter(pages);font-size:8pt;color:#687b91}}
 @media print{body{background:white;font-size:10.2pt;line-height:1.58}nav,.footer,.pdf-link{display:none}main{margin:0;padding:0;max-width:none}.page{padding:0;margin:0;border:0;border-radius:0;break-after:page}.page:last-child{break-after:auto}.cover{padding:23mm 15mm;min-height:245mm;box-sizing:border-box;print-color-adjust:exact}.cover h1{font-size:37pt;margin-top:32mm}.cover .subtitle{font-size:17pt}.cover .line{margin:20mm 0 8mm}h2{font-size:19pt;margin-bottom:10pt}h3{font-size:12pt;margin:12pt 0 5pt}p{margin-bottom:7pt}table{font-size:9pt;margin:6pt 0 9pt;line-height:1.45}td,th{padding:5pt 6pt}.grid{display:flex;gap:7pt;margin:9pt 0}.metric{flex:1;padding:9pt}.metric strong{font-size:19pt}.metric span{font-size:9pt}.flow{gap:5pt}.flow div{min-width:0;font-size:9pt;padding:7pt}.callout{padding:8pt 10pt;margin:8pt 0}.muted,.note,.small,.refs{font-size:8.5pt}figure{margin:8pt 0}figcaption{font-size:8pt}.eyebrow{font-size:9pt}ul{margin:5pt 0 8pt}li{margin-bottom:3pt}.printonly{display:block}.bar{height:6pt;margin:3pt 0 6pt}}
-</style></head><body>
-<nav><strong>BLUE QUANT SYSTEMS</strong><a href="#overview">프로젝트</a><a href="#validation">검증</a><a href="#method">분석 기준</a><a href="#roadmap">로드맵</a><a href="#release">개발 기록</a></nav>
+
+/* Website UI v1.0.1 — navigation only */
+:root{--nav-offset:76px}
+html{scroll-padding-top:var(--nav-offset)}
+nav.site-nav{position:sticky;top:0;z-index:1000;gap:8px 18px;box-shadow:0 2px 10px #10253f26}
+.site-nav strong{flex-shrink:0}
+.nav-links{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+.site-nav a{display:inline-flex;align-items:center;min-height:38px;padding:6px 9px;border-radius:6px;white-space:nowrap}
+.site-nav a:hover,.site-nav a:focus-visible{background:#25466c;color:white}
+.site-nav a:focus-visible,.back-top:focus-visible{outline:3px solid #8abfff;outline-offset:3px}
+.back-top{position:fixed;z-index:900;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:7px;background:#185ac0;color:white;text-decoration:none;border:1px solid #7faaf1;border-radius:999px;padding:11px 17px;min-height:44px;font-size:14px;font-weight:700;box-shadow:0 4px 16px #10253f35}
+.back-top:hover{background:#124898}.back-top[hidden]{display:none}
+@media(max-width:600px){:root{--nav-offset:120px}nav.site-nav{padding:9px 12px;gap:2px 8px}.site-nav strong{width:100%;font-size:13px}.nav-links{gap:2px 3px;width:100%}.site-nav a{font-size:12px;min-height:38px;padding:5px 6px}.back-top{right:12px;bottom:12px;font-size:12px;padding:9px 13px}.footer{padding-bottom:52px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav.site-nav,.back-top{display:none!important}html{scroll-padding-top:0}}
+</style></head><body id="page-start">
+<nav class="site-nav" aria-label="백서 주요 메뉴"><strong>BLUE QUANT SYSTEMS</strong><div class="nav-links"><a href="#overview">프로젝트</a><a href="#validation">검증</a><a href="#method">분석 기준</a><a href="#roadmap">로드맵</a><a href="#release">개발 기록</a></div></nav>
 <main>
 <section class="page cover" id="top">
 <div class="eyebrow">BLUE QUANT SYSTEMS · TECHNICAL WHITEPAPER</div>
@@ -41,9 +56,13 @@
 <table><thead><tr><th>평가 요소</th><th class="num">배점</th><th>평가 요소</th><th class="num">배점</th></tr></thead><tbody><tr><td>자산 방어 / 낙폭</td><td class="num">25</td><td>장기 수익 지속성</td><td class="num">20</td></tr><tr><td>실질 거래 성과</td><td class="num">15</td><td>레버리지 / 집중 위험</td><td class="num">15</td></tr><tr><td>완결 거래 승률</td><td class="num">10</td><td>데이터 신뢰도</td><td class="num">10</td></tr><tr><td>추종 가능성</td><td class="num">5</td><td><b>합계</b></td><td class="num"><b>100</b></td></tr></tbody></table>
 <div class="callout"><p>평가모델은 미구현·미검증 상태이다. 충분한 이력이 없는 지갑은 N/A로 처리하고, 완결 거래 재구성 및 자금 이동 영향 분리를 검증한 뒤 점수 산출에 사용한다.</p></div></section>
 <section class="page" id="release"><div class="eyebrow">05 / RELEASE LOG & DISCLOSURE</div><h2>개발 기록과 공개 운영 원칙</h2>
-<table><thead><tr><th>일자 (KST)</th><th>기록</th></tr></thead><tbody><tr><td>2026.12.26</td><td>프로젝트 착수, v1.0 HTML 초기 개발판 제작</td></tr><tr><td>2026.12.26</td><td>사용자 PC 데모 실행, 필터 및 CSV 저장 확인</td></tr><tr><td>2026.12.26 19:50</td><td>공개 순위표 48,861개 수신 화면 확인</td></tr><tr><td>2026.12.26 19:54~19:56</td><td>두 지갑 상세 조회 및 포지션·손익·체결 화면 확인</td></tr><tr><td>2026.12.26 20:04~20:05</td><td>두 JSON 내보내기, 4,000건 체결 표본 저장</td></tr><tr><td>2026.12.26</td><td>원본 데이터와 계산식 대조, v1.1 기능 설계, 백서 v1.0 초안</td></tr></tbody></table>
+<table><thead><tr><th>일자 (KST)</th><th>기록</th></tr></thead><tbody><tr><td>2026.12.26</td><td>프로젝트 착수, v1.0 HTML 초기 개발판 제작</td></tr><tr><td>2026.12.26</td><td>사용자 PC 데모 실행, 필터 및 CSV 저장 확인</td></tr><tr><td>2026.12.26 19:50</td><td>공개 순위표 48,861개 수신 화면 확인</td></tr><tr><td>2026.12.26 19:54~19:56</td><td>두 지갑 상세 조회 및 포지션·손익·체결 화면 확인</td></tr><tr><td>2026.12.26 20:04~20:05</td><td>두 JSON 내보내기, 4,000건 체결 표본 저장</td></tr><tr><td>2026.12.26</td><td>원본 데이터와 계산식 대조, v1.1 기능 설계, 백서 v1.0 초안</td></tr><tr><td>2026.12.27</td><td>GitHub Pages 최초 게시, 사용자 PC·스마트폰 접속 및 PDF·메뉴 작동 확인</td></tr><tr><td>2026.12.27</td><td>웹 UI v1.0.1 개선판 제작: 상단 메뉴 고정, 맨 위로 버튼, 메뉴 이동 위치 보정 (공개 반영 전)</td></tr></tbody></table>
 <h3>공개 게시 및 변경 관리</h3><p>백서 버전과 앱 버전을 별도 관리한다. 새 릴리스에는 변경사항, 테스트 결과, 오류 및 남은 위험을 기록하고 이전 백서를 보존한다. 원본 지갑 주소·거래내역, 개인 정보, 키와 환경 설정은 기본 공개 대상에서 제외한다. 소스 공개 및 라이선스는 발행자가 별도로 결정한다.</p>
 <h3>미완료 검증</h3><p>관심 지갑 재실행 유지, API 독립 재조회·오류 복구·호출 제한 시험, 장기간 데이터 수집, 완결 거래별 수익성 검증, 보안 및 국내 관련 규제 검토가 남아 있다. 현재 유료 상품, 실거래 봇, 토큰 발행 또는 투자금 모집을 제공하지 않는다.</p>
 <h3>출처 및 기술 참고</h3><div class="refs"><p>[1] Hyperliquid 공식 Info API: <a href="https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint">hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint</a></p><p>[2] 공식 선물 조회 API 및 호출 제한: <a href="https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint/perpetuals">Perpetuals</a> · <a href="https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/rate-limits-and-user-limits">Rate limits</a></p><p>[3] 내부 검증 자료: v1.0 HTML 소스, 사용자 제공 2026.12.26 실행 캡처, LIVE JSON 2개(비공개 보관). 외부 기관의 독립 감사 자료는 아님.</p></div>
 <p class="note">면책: BLUE QUANT SYSTEMS는 이 문서에서 사용하는 프로젝트 명칭이며 별도 법인 등록이나 Hyperliquid 공식 제휴를 주장하지 않는다. 본 자료는 기술·연구 목적이며 투자 권유가 아니다. 가상자산 선물 거래는 원금 전액 손실을 포함한 위험이 있다.</p></section>
-</main><div class="footer">BLUE QUANT SYSTEMS · Whitepaper v1.0 · 2026.12.26 · <a href="#top">맨 위로</a></div></body></html>
+</main><div class="footer">BLUE QUANT SYSTEMS · Whitepaper v1.0 · 2026.12.26 · 웹 UI v1.0.1 · <a href="#page-start">맨 위로</a></div>
+<a class="back-top" href="#page-start" aria-label="페이지 맨 위로 이동">↑ <span>맨 위로</span></a>
+<script>
+(()=>{const nav=document.querySelector(".site-nav"), btn=document.querySelector(".back-top");const updateOffset=()=>document.documentElement.style.setProperty("--nav-offset",(Math.ceil(nav.getBoundingClientRect().height)+14)+"px");const updateButton=()=>{btn.hidden=window.scrollY<160};updateOffset();updateButton();if("ResizeObserver" in window)new ResizeObserver(updateOffset).observe(nav);window.addEventListener("resize",updateOffset);window.addEventListener("scroll",updateButton,{passive:true});if(document.fonts)document.fonts.ready.then(updateOffset);})();
+</script></body></html>
